@@ -1,46 +1,62 @@
-# QMTRY — Blast Off to Secure Healthcare Analytics Adventure! 🚀🔒
+# QMTRY — Kickoff and Secure Access
 
-> **Epic 30-Minute Quest: Discover, Scope, and Seal the BAA Deal!** We'll geek out on secure data transfers (**SFTP / S3 / Azure Blob / BigQuery**) and rock demos with **Synthea** synthetic data — **zero PHI drama**! 🎉
+> **30-minute discovery, scope, and BAA.** We agree on a secure transfer (**SFTP / S3 / Azure Blob / BigQuery**) and use **Synthea** synthetic data for demos — **no PHI in examples**.
 
-[🌐 Dive into Our Onboarding Magic](https://qmtry.ai/compliance/) • Hit Us Up: contracts@qmtry.com 📧
-
----
-
-## Why This Repo is Your New Best Friend! 😎
-
-Healthcare heroes like you crave a **super-safe, lightning-fast** way to test-drive QMTRY without the hassle! This repo is your treasure map: We chat, high-five on a BAA, fire up **bulletproof data ingress**, test with **fun Synthea** fake data, and unleash an **audit-proof** demo — all while keeping real PHI locked away! No risks, just rewards! 💥
+[🌐 See our onboarding](https://qmtry.ai/compliance/) • Contact: contracts@qmtry.com
 
 ---
 
-## Table of Contents (Your Adventure Roadmap)
+## Why this repo exists
+
+Healthcare leaders want a **safe, fast path** to evaluate QMTRY. This repo documents that path: how we meet, sign the BAA, stand up **secure data ingress**, validate with **synthetic Synthea** data, and show an **audit-ready** demo without touching PHI.
+
+---
+
+## Table of Contents
 
 - [Executive Summary](#executive-summary)  
-- [Onboarding Flow (30-Min Thrill Ride → Demo Glory)](#onboarding-flow-30-min-thrill-ride-demo-glory)  
-- [Security and Compliance Controls (Your Shield and Sword)](#security-and-compliance-controls-your-shield-and-sword)  
-- [Architecture and Data Flow (The Epic Journey Visualized)](#architecture-and-data-flow-the-epic-journey-visualized)  
-- [Timeline (Gantt: Your Time-Travel Chart)](#timeline-gantt-your-time-travel-chart)  
-- [Effort Breakdown (Pie: Slice of the Action)](#effort-breakdown-pie-slice-of-the-action)  
-- [What to Bring to the Call (Pack Your Gear!)](#what-to-bring-to-the-call-pack-your-gear)  
-- [Secure Transfer Recipes (Cook Up Some Ingress Magic)](#secure-transfer-recipes-cook-up-some-ingress-magic)  
-- [Evidence Bundle (Your Victory Loot)](#evidence-bundle-your-victory-loot)  
-- [Appendix: Sample Data Contract (The Fine Print, But Fun)](#appendix-sample-data-contract-the-fine-print-but-fun)  
-- [Repo Structure (Suggested Blueprint)](#repo-structure-suggested-blueprint)  
-- [FAQ (Quick Answers to Burning Questions)](#faq-quick-answers-to-burning-questions)  
-- [License (Free to Explore)](#license-free-to-explore)
+- [Phase Gates (project management view)](#phase-gates-project-management-view)
+- [Onboarding Flow (30-min → demo)](#onboarding-flow-30-min--demo)  
+- [Security and Compliance Controls](#security-and-compliance-controls)  
+- [Architecture and Data Flow](#architecture-and-data-flow)  
+- [Timeline (Gantt)](#timeline-gantt)  
+- [Effort Breakdown (Pie)](#effort-breakdown-pie)  
+- [What to Bring to the Call](#what-to-bring-to-the-call)  
+- [Secure Transfer Recipes](#secure-transfer-recipes)  
+- [Evidence Bundle (What you receive)](#evidence-bundle-what-you-receive)  
+- [Appendix: Sample Data Contract](#appendix-sample-data-contract)  
+- [Repo Structure](#repo-structure)  
+- [FAQ](#faq)  
+- [License](#license)
 
 ---
 
-## Executive Summary (The Big Bang Overview) 💥
+## Executive Summary
 
-- **Mission Objective:** In one turbo-charged session, sync on scope and security, slap that **BAA** signature, and pick your **secure ingress** superpower!  
-- **Demo Safety Net:** We're all about **Synthea** synthetic data for every example — **PHI stays in your fortress** during evals! 🛡️  
-- **Epic Win:** A repeatable, evidence-packed demo that'll have you ready to conquer production if the vibes are right! 🌟
+- **Goal:** in one short session, align on scope and security, execute a **BAA**, and pick your **secure ingress** option.  
+- **Demo Safety:** we use **Synthea** data end-to-end for examples; **no PHI** enters our systems during evaluation.  
+- **Outcome:** a reproducible, evidence-backed demo and a ready path to production if you choose to proceed.
 
 ---
 
-## Onboarding Flow (30-Min Thrill Ride → Demo Glory)
+## Phase Gates (project management view)
 
-Get ready for the smoothest onboarding ever! Here's the flow in all its glory:
+Each phase has an owner, an entry condition and an exit criterion, so the client and QMTRY both know when it is safe to move on.
+
+| # | Phase | Owner | Entry criteria | Exit criteria / evidence | Target duration |
+|---|---|---|---|---|---|
+| 1 | Discovery call | QMTRY engagement lead | Meeting booked; client sponsor identified | Scope, success criteria and data domains agreed in writing | 30 min |
+| 2 | BAA execution | Client privacy officer + QMTRY | Scope agreed | Signed BAA on file | 1–5 business days |
+| 3 | Secure ingress setup | Client IT + QMTRY data engineer | BAA signed | Ingress method chosen; least-privilege keys/roles issued; [ingress checklist](evidence-template/ingress-checklist.md) complete | 1–2 business days |
+| 4 | Synthetic validation | QMTRY data engineer | Ingress tested | Synthea dataset loaded; schema, row-count and null checks pass ([validation report](evidence-template/validation-report.md)) | 1 business day |
+| 5 | Demo & evidence bundle | QMTRY engagement lead | Validation passed | Demo delivered; evidence bundle handed over ([run log](evidence-template/run-log.sample.json)) | 1 business day |
+| 6 | Go / no-go for PHI pilot | Client sponsor | Demo accepted | Written decision; security sign-off before any PHI moves | At sponsor's discretion |
+
+**RACI summary:** the client sponsor is accountable for the go/no-go decision; the QMTRY engagement lead is responsible for phases 1, 5 and the evidence bundle; the client privacy officer is accountable for the BAA; client IT and the QMTRY data engineer are jointly responsible for ingress.
+
+---
+
+## Onboarding Flow (30-min → demo)
 
 ```mermaid
 flowchart TD
@@ -63,118 +79,111 @@ flowchart TD
 
 ---
 
-## Security and Compliance Controls (Your Shield and Sword) 🛡️⚔️
+## Security and Compliance Controls
 
-- **BAA First, Fun Follows:** Signed before any secrets spill!  
-- **PHI-Free Zone:** Synthea synthetic data only — real stuff? Not on our watch!  
-- **Fort Knox Encryption:** TLS in flight, SSE-S3/KMS/Azure SSE at rest. Impenetrable!  
-- **Minimal Access Magic:** Scoped IAM roles, time-limited creds — least privilege FTW!  
-- **Data Diet and Delete:** Keep only what's needed, zap it when done.  
-- **Audit Trail Awesomeness:** Logs for every ingress, check, and peek. Transparency level: MAX! 📜
+- **BAA** before any non-public data.  
+- **No PHI for demos** — Synthea synthetic data only.  
+- **Encryption in transit and at rest** (TLS, server-side encryption / SSE-S3 / SSE-KMS / Azure SSE).  
+- **Least-privilege access** (scoped IAM roles, time-boxed credentials).  
+- **Data minimization and retention**: demo artifacts kept only as long as necessary.  
+- **Audit trail**: logs for ingress, validation, and access.
 
 ---
 
-## Architecture and Data Flow (The Epic Journey Visualized) 🌐
-
-Behold the high-level blueprint of how your data dances securely into QMTRY's world! From your secure spot to our demo dazzle — all without a PHI hitch!
+## Architecture and Data Flow
 
 ```mermaid
-flowchart LR
-    A["Your Environment\n(Synthea-only, no PHI)"] -->|Secure Transfer\nSFTP / S3 / Azure / BigQuery| B["QMTRY Ingress Gateway"]
-    B --> C["Encryption and Validation Layer"]
-    C --> D["Processing Engine\n(Schema Checks, Analytics)"]
-    D --> E["Demo Outputs\n(Notebooks, Dashboards)"]
-    E --> F["Evidence Bundle and Audit Logs"]
-    subgraph QMTRY_Secure_Zone
-        B --> C --> D --> E --> F
-    end
+sequenceDiagram
+    participant C as Customer
+    participant I as "IAM / Secrets"
+    participant IN as "Secure Ingress\n(SFTP | S3 | Azure | BigQuery)"
+    participant S as Staging (Read-only)
+    participant V as Validation
+    participant D as "Demo Apps"
+    C->>I: Exchange keys / roles (least-privilege)
+    C->>IN: Provide dataset location (Synthea only)
+    IN->>S: Encrypted transfer (TLS + server-side encryption)
+    S->>V: Schema and quality checks
+    V->>D: Publish demo-safe tables
+    D->>C: Executive walkthrough + Q and A
 ```
 
 ---
 
-## Timeline (Gantt: Your Time-Travel Chart) ⏰
-
-Strap in! Here's a snazzy Gantt showing how we zoom from kickoff to demo in days. Fasten your seatbelts — this is warp speed!
+## Timeline (Gantt)
 
 ```mermaid
 gantt
-    title QMTRY Onboarding Timeline
-    dateFormat YYYY-MM-DD
-    section Discovery
-    30_Min_Call_and_Scope :a1, 2025-08-26, 1d
-    BAA_Execution :after a1, 1d
-    section Setup
-    Choose_and_Configure_Ingress :after a1, 2d
-    Synthea_Data_Transfer :after a1, 1d
+    title Kickoff to Demo
+    dateFormat  YYYY-MM-DD
+    section Meeting
+    Discovery_30_min           :milestone, m1, 2025-08-26, 1d
+    section Legal
+    BAA_Execution              :active, l1, 2025-08-26, 1d
+    section Security
+    Ingress_Setup              :s1, after l1, 1d
+    Validation_Synthea         :s2, after s1, 1d
     section Demo
-    Validation_and_Processing : 2d
-    Demo_Delivery :milestone, after a1, 4d
+    Executive_Demo             :milestone, d1, after s2, 1d
 ```
 
 ---
 
-## Effort Breakdown (Pie: Slice of the Action) 🥧
-
-Curious where the magic happens? Check this pie chart breaking down the effort — we're all about efficiency, baby! Minimal sweat for maximum impact! 💪
+## Effort Breakdown (Pie)
 
 ```mermaid
-pie title Effort Breakdown by Phase (% of Total)
-    "Discovery Call" : 10
-    "BAA and Scope" : 15
-    "Ingress Setup" : 20
-    "Data Validation" : 25
-    "Demo Build and Delivery" : 30
+pie title Effort Allocation (Evaluation Phase)
+    "Discovery and Scope" : 15
+    "Security and Ingress" : 35
+    "Validation" : 25
+    "Demo Prep and Walkthrough" : 25
 ```
 
 ---
 
-## What to Bring to the Call (Pack Your Gear!) 🎒
+## What to Bring to the Call
 
-- **Your Quest Goal:** Stars, HEDIS, UM/RCM, population health — what's your win? 🏆  
-- **Cloud Preference:** AWS, Azure, GCP? Pick your poison! ☁️  
-- **Ingress Fav:** SFTP, S3, Blob, BigQuery — your call!  
-- **Tech Buddy:** Someone for IAM/keys setup.  
-- **Deadlines & Wins:** Reporting timelines and success metrics. Let's crush 'em! 📅
+- Your **goal** (e.g., Stars, HEDIS, UM/RCM, population health).  
+- **Preferred cloud** (AWS/Azure/GCP) and **ingress option**.  
+- A **technical contact** for IAM/keys.  
+- Any **reporting deadlines** and success criteria.
 
 ---
 
-## Secure Transfer Recipes (Cook Up Some Ingress Magic) 🍳
+## Secure Transfer Recipes
 
-Whip up secure transfers like a pro! All recipes use Synthea synthetic data for that zero-risk flavor. Choose your adventure:
+> Pick the path that matches your environment. All examples below assume **synthetic Synthea** data.
 
-1. **SFTP (Simple, Speedy, Secure!)** 🚀
+### 1) SFTP (simple and reliable)
 
-```
-# Upload (client-side) — Easy peasy!
+```bash
+# Upload (client-side)
 sftp -i /path/to/key demo_ingress@ingress.qmtry.ai <<'EOF'
 put ./synthea/*.csv /incoming/synthea/
 bye
 EOF
 ```
 
-2. **AWS S3 (Your Bucket, Our Read-Only Peek!)** ☁️
+### 2) AWS S3 (customer-owned bucket, read-only role for QMTRY)
 
-```
+```bash
 # Example: create a bucket and upload (customer side)
 aws s3 mb s3://qmtry-demo-synthea --region us-east-1
 aws s3 sync ./synthea s3://qmtry-demo-synthea/synthea/
 ```
 
-We'll swap IAM ARNs and tight policies during BAA time!
+> We exchange exact IAM ARNs and a least-privilege bucket policy as part of the BAA/ingress worksheet.
 
-3. **Azure Blob Storage (Blob-tastic Uploads!)** 🟦
+### 3) Azure Blob Storage
 
-```
-# Upload with az CLI — Smooth as butter!
-az storage blob upload-batch \
-  --account-name <yourAccount> \
-  --destination 'qmtry-demo/synthea' \
-  --source ./synthea
+```bash
+# Upload with az CLI
+az storage blob upload-batch       --account-name <yourAccount>       --destination 'qmtry-demo/synthea'       --source ./synthea
 ```
 
-4. **BigQuery External Table (No-Copy Ninja Move!)** 📊
+### 4) BigQuery External Table (point to data without copying)
 
-```
+```sql
 -- Customer creates an external table from GCS with synthetic CSVs
 CREATE EXTERNAL TABLE `demo.synthea_patients`
 WITH CONNECTION `us.gcs.my_conn`
@@ -187,62 +196,62 @@ OPTIONS (
 
 ---
 
-## Evidence Bundle (Your Victory Loot) 🏆
+## Evidence Bundle (What you receive)
 
-- **Ingress Checklist:** Who, what, when, keys, and expiration — all documented!  
-- **Validation Report:** Schema wins, row counts, null hunts, type triumphs.  
-- **Run Log:** Timestamped play-by-play.  
-- **Demo Workbook:** Queries + visuals that'll wow!  
-- **Security Summary:** Controls, retention — auditor-approved.  
+- **Ingress checklist** (who/what/when, key custody, TTL)  
+- **Validation report** (schema, row counts, null %, type checks)  
+- **Run log** (timestamped)  
+- **Demo workbook** (queries + visuals)  
+- **Security summary** (controls applied, retention)
 
-Export everything for your trophy case! 📁
-
----
-
-## Appendix: Sample Data Contract (The Fine Print, But Fun) 📜
-
-| Field       | Type   | Required | Notes                          |
-|-------------|--------|----------|--------------------------------|
-| patient_id | STRING | ✅       | Surrogate ID (synthetic)      |
-| dob        | DATE   | ✅       | No real DOB in demos (Synthea)|
-| gender     | STRING | ✅       | Coded per Synthea             |
-| encounter_date | DATE | ✅   |                               |
-| code_system| STRING | ✅       | e.g., ICD-10, RxNorm (synthetic)|
-| code       | STRING | ✅       |                               |
-| value      | STRING | ✅       | Observation or metric         |
-
-**PHI Policy (Demo Mode):** Synthea only! No sneaky identifiers. 🕵️‍♂️
+All items are **exportable** for auditors.
 
 ---
 
-## Repo Structure (Suggested Blueprint) 🗺️
+## Appendix: Sample Data Contract
+
+| Field             | Type   | Required | Notes                                   |
+|------------------|--------|---------:|-----------------------------------------|
+| `patient_id`     | STRING | ✅       | Surrogate ID (synthetic)                |
+| `dob`            | DATE   | ✅       | No real DOB in demos (Synthea)          |
+| `gender`         | STRING | ✅       | Coded per Synthea                       |
+| `encounter_date` | DATE   | ✅       |                                         |
+| `code_system`    | STRING | ✅       | e.g., ICD-10, RxNorm (synthetic)        |
+| `code`           | STRING | ✅       |                                         |
+| `value`          | STRING | ✅       | Observation or metric                   |
+
+> **PHI Policy (Demo):** Synthea only. No direct or indirect identifiers.
+
+---
+
+## Repo Structure
 
 ```
 .
-├─ README.md  (You're here! 📖)
-├─ evidence-template/  (Your proof pack)
+├─ README.md
+├─ evidence-template/
 │  ├─ ingress-checklist.md
 │  ├─ validation-report.md
 │  └─ run-log.sample.json
-├─ ingress-examples/  (Recipe folder)
+├─ ingress-examples/
 │  ├─ sftp/
 │  ├─ aws-s3/
 │  ├─ azure-blob/
 │  └─ bigquery/
-└─ demo-notebooks/  (Fun with data!)
+└─ demo-notebooks/
    └─ synthea-demo.md
 ```
 
 ---
 
-## FAQ (Quick Answers to Burning Questions) ❓🔥
+## FAQ
 
-- **Real PHI in Pilot?** Nah, demo starts Synthea-style. PHI post-BAA and security thumbs-up!  
-- **Demo Timeline?** Boom — 2–4 business days after BAA and setup. Lightning fast! ⚡  
-- **What Do We Keep?** Bare minimum. Delete demo data on your say-so! 🗑️  
+- **Can we use real PHI in the pilot?** Not for the initial demo. We begin with Synthea. PHI only after BAA + security sign-off.  
+- **How long until a demo?** Typically 2–4 business days after BAA and ingress setup.  
+- **What do we keep?** Only the minimum. Demo data can be deleted immediately on request.
 
 ---
 
-## License (Free to Explore) 📄
+## License
 
-MIT for this doc repo. Your data? All yours, forever! 🌍
+MIT (for this documentation). Your data and any access credentials remain yours.
